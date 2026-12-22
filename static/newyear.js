@@ -22,6 +22,39 @@
   ];
   var NS = 'http://www.w3.org/2000/svg';
 
+  /* Обратный отсчёт до Нового года на плашке в геро-блоке.
+     Статичные подписи («С наступающим!», «С Новым годом!») приходят из словарей
+     страницы (data-happy), динамическая часть собрана здесь по языку <html lang>.
+     В январе (1–10) вместо отсчёта — поздравление. */
+  function fillCountdown() {
+    var el = document.getElementById('ny-count');
+    if (!el) return;
+    var now = new Date();
+    var raw = (document.documentElement.getAttribute('lang') || 'ru').toLowerCase();
+    var lang = raw.indexOf('be') === 0 ? 'be' : (raw.indexOf('en') === 0 ? 'en' : 'ru');
+    if (now.getMonth() === 0) {
+      var badge = document.querySelector('.ny-badge');
+      var happy = badge && badge.getAttribute('data-happy');
+      var title = document.querySelector('.ny-badge-t');
+      if (happy && title) title.textContent = happy;
+      el.textContent = '';
+      return;
+    }
+    var year = now.getFullYear() + 1;
+    var n = Math.max(1, Math.round((new Date(year, 0, 1) - now) / 86400000));
+    var forms = { ru: ['день', 'дня', 'дней'], be: ['дзень', 'дні', 'дзён'], en: ['day', 'days', 'days'] };
+    function plural(x) {
+      if (lang === 'en') return x === 1 ? 'day' : 'days';
+      var m10 = x % 10, m100 = x % 100;
+      if (m10 === 1 && m100 !== 11) return forms[lang][0];
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return forms[lang][1];
+      return forms[lang][2];
+    }
+    el.textContent = lang === 'en'
+      ? n + ' ' + plural(n) + ' to ' + year
+      : 'до ' + year + ' года — ' + n + ' ' + plural(n);
+  }
+
   function svgEl(name, attrs) {
     var e = document.createElementNS(NS, name);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
@@ -157,6 +190,7 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var resizeSnow = null;
     if (garland) buildGarland(garland);
+    fillCountdown();
     if (!reduce && snowHost) resizeSnow = startSnow(snowHost, hero);
     var tm = null, lastW = garland ? garland.clientWidth : 0;
     window.addEventListener('resize', function () {

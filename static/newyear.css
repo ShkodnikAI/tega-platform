@@ -1,9 +1,11 @@
-/* Новогоднее оформление главной страницы: гирлянда над геро-блоком и мягкий снегопад.
+/* Новогоднее оформление главной страницы: гирлянда над геро-блоком, мягкий снегопад,
+   плашка «С наступающим!» с обратным отсчётом, сугробы и снежная шапка на карточке.
    Скрыто по умолчанию, включается скриптом newyear.js только в сезон (1 декабря — 10 января).
    Провод гирлянды drawn с провисанием, лампы висят на цоколях; мерцает только ореол (halo),
    ядро лампы стабильно. При prefers-reduced-motion мерцание и снег отключаются. */
-.ny-garland, .ny-snow { display: none; }
-.ny-on .ny-garland, .ny-on .ny-snow { display: block; }
+.ny-garland, .ny-snow, .ny-drifts, .ny-badge { display: none; }
+.ny-on .ny-garland, .ny-on .ny-snow, .ny-on .ny-drifts { display: block; }
+.ny-on .ny-badge { display: inline-flex; }
 
 .ny-garland {
   width: 100%;
@@ -28,6 +30,66 @@
 }
 .ny-snow canvas { display: block; width: 100%; height: 100%; }
 .hero { position: relative; }
+
+/* плашка «С наступающим!» с обратным отсчётом до Нового года */
+.ny-badge {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1.5px solid var(--ink);
+  background: rgba(255, 255, 255, .92);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.ny-badge-ic { display: inline-flex; }
+.ny-badge-t { white-space: nowrap; }
+.ny-badge-c {
+  color: var(--red);
+  font-weight: 600;
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+}
+.ny-badge-c:empty { display: none; }
+
+/* сугробы в нижней части геро-блока: два слоя белых волн, снег ложится за ними */
+.ny-drifts {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'><path d='M0 64V44Q120 18 260 40T540 36T820 42T1200 30V64Z' fill='%23ffffff'/><path d='M0 64V52Q160 30 380 50T700 46T1000 50T1200 44V64Z' fill='rgba(255,255,255,.72)'/></svg>");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* снежная шапка на верхней кромке карточки-карусели */
+.hero.ny-on .art:before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 16px;
+  width: 190px;
+  height: 15px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 15' preserveAspectRatio='none'><path d='M0 15V9Q14 1 36 7T74 5T114 8T154 4T190 9V15Z' fill='%23ffffff' stroke='rgba(29,31,35,.14)'/></svg>");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+@media (max-width: 700px) {
+  .ny-badge { font-size: 12px; padding: 7px 12px; }
+  .ny-drifts { height: 44px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .ny-halo { animation: none; opacity: .6; }
