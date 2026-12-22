@@ -73,7 +73,7 @@
 }
 
 /* снежная шапка на верхней кромке карточки-карусели */
-.ny-on .hero .art:before {
+.hero.ny-on .art:before {
   content: "";
   position: absolute;
   top: -13px;
