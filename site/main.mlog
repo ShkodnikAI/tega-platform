@@ -14,6 +14,8 @@ pattern DictRu(_x: String) -> Map {
   return {
   brand: "ТЭГА ПЛЮС",
   slogan: "Элегантный инженерный подход",
+  ny_greet: "С наступающим!",
+  ny_happy: "С Новым годом!",
   wip: "Сайт в разработке — часть разделов пока наполняется",
   sp_title: "Справка",
   sp_lead: "Полезные материалы для тех, кто планирует ремонт или считает смету.",
@@ -142,6 +144,8 @@ pattern DictBe(_x: String) -> Map {
   return {
   brand: "ТЭГА ПЛЮС",
   slogan: "Элегантны інжынерны падыход",
+  ny_greet: "З наступаючым!",
+  ny_happy: "З Новым годам!",
   wip: "Сайт у распрацоўцы — частка раздзелаў яшчэ напаўняецца",
   sp_title: "Даведка",
   sp_lead: "Карысныя матэрыялы для тых, хто плануе рамонт або лічыць кошт.",
@@ -270,6 +274,8 @@ pattern DictEn(_x: String) -> Map {
   return {
   brand: "TEGA PLUS",
   slogan: "Elegant engineering approach",
+  ny_greet: "Happy upcoming New Year!",
+  ny_happy: "Happy New Year!",
   wip: "Site under construction — some sections are still being filled in",
   sp_title: "Reference",
   sp_lead: "Useful material for anyone planning a renovation or building an estimate.",
@@ -484,12 +490,18 @@ pattern FootTpl(_x: String) -> String {
 }
 
 pattern HomeTpl(_x: String) -> String {
-  return "<link rel=\"stylesheet\" href=\"/static/newyear.css?v=2\">
+  return "<link rel=\"stylesheet\" href=\"/static/newyear.css?v=3\">
 <section class=\"hero\">
 <div class=\"ny-garland\" id=\"ny-garland\" aria-hidden=\"true\"></div>
 <div id=\"ny-snow\" class=\"ny-snow\" aria-hidden=\"true\"></div>
+<div class=\"ny-drifts\" aria-hidden=\"true\"></div>
 <div class=\"wrap\">
 <div class=\"text\">
+<div class=\"ny-badge\" data-happy=\"{{ t.ny_happy }}\">
+<span class=\"ny-badge-ic\" aria-hidden=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\"><path d=\"M7 1L11.2 8H9.6L12.2 12.4H1.8L4.4 8H2.8Z\" fill=\"#e3000f\"/><rect x=\"6.1\" y=\"12.4\" width=\"1.8\" height=\"1.6\" fill=\"#1d1f23\"/></svg></span>
+<span class=\"ny-badge-t\">{{ t.ny_greet }}</span>
+<span class=\"ny-badge-c\" id=\"ny-count\"></span>
+</div>
 <p class=\"slogan\">{{ t.slogan }}</p>
 <h1>{{ t.h1 }}</h1>
 <p class=\"lead\">{{ t.lead }}</p>
@@ -556,7 +568,7 @@ pattern HomeTpl(_x: String) -> String {
 </dl>
 </div></section>
 <script src=\"/static/carousel.js?v=1\"></script>
-<script src=\"/static/newyear.js?v=2\"></script>"
+<script src=\"/static/newyear.js?v=3\"></script>"
 }
 
 pattern ServicesTpl(_x: String) -> String {
